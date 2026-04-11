@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - CreatorAI Pro MAX 10X</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --primary-dark: #5b4cc4;
+            --secondary: #00cec9;
+            --accent: #fd79a8;
+            --success: #00ff88;
+            --warning: #ffc107;
+            --danger: #ff6b6b;
+            --dark: #0a0a1a;
+            --dark-light: #151530;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        .gradient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 10% 10%, rgba(108, 92, 231, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 90%, rgba(0, 206, 201, 0.08) 0%, transparent 40%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: var(--dark-light);
+            border-right: 1px solid var(--glass-border);
+            padding: 2rem;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-subtitle {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 2rem;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: var(--glass);
+            color: #fff;
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, rgba(108, 92, 231, 0.2), rgba(0, 206, 201, 0.1));
+            border: 1px solid var(--glass-border);
+        }
+
+        .nav-icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .header-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .user-tier {
+            font-size: 0.8rem;
+            color: var(--secondary);
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-icon.purple { background: rgba(108, 92, 231, 0.2); }
+        .stat-icon.cyan { background: rgba(0, 206, 201, 0.2); }
+        .stat-icon.pink { background: rgba(253, 121, 168, 0.2); }
+        .stat-icon.green { background: rgba(0, 255, 136, 0.2); }
+
+        .stat-trend {
+            font-size: 0.8rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 6px;
+        }
+
+        .stat-trend.up {
+            background: rgba(0, 255, 136, 0.1);
+            color: var(--success);
+        }
+
+        .stat-trend.down {
+            background: rgba(255, 107, 107, 0.1);
+            color: var(--danger);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.1);
+        }
+
+        .form-input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .btn {
+            padding: 0.875rem 1.5rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(108, 92, 231, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--glass);
+            color: #fff;
+            border: 1px solid var(--glass-border);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Grid layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        /* Analysis tools */
+        .tool-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .tool-card:hover {
+            border-color: var(--primary);
+            background: rgba(108, 92, 231, 0.05);
+        }
+
+        .tool-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .tool-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .tool-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .tool-desc {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Results */
+        .result-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .viral-score {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .viral-score-value {
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .viral-score-label {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1rem;
+        }
+
+        /* Chart container */
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 0.5rem;
+        }
+
+        .tab {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.95rem;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .tab:hover {
+            background: var(--glass);
+        }
+
+        .tab.active {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* Loading */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--glass-border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                display: none;
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="gradient-bg"></div>
+
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">CreatorAI Pro</div>
+            <div class="sidebar-subtitle">MAX 10X Edition</div>
+
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#dashboard" class="nav-link active">
+                        <span class="nav-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="14" width="7" height="7"></rect>
+                                <rect x="3" y="14" width="7" height="7"></rect>
+                            </svg>
+                        </span>
+                        Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#channel-analysis" class="nav-link">
+                        <span class="nav-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                            </svg>
+                        </span>
+                        Channel Analysis
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#video-analysis" class="nav-link">
+                        <span class="nav-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                            </svg>
+                        </span>
+                        Video Analysis
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#trending" class="nav-link">
+                        <span class="nav-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                                <polyline points="17 6 23 6 23 12"></polyline>
+                            </svg>
+                        </span>
+                        Trending Topics
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#competitor" class="nav-link">
+                        <span class="nav-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="2" y1="12" x2="22" y2="12"></line>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                            </svg>
+                        </span>
+                        Competitor Analysis
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#title-generator" class="nav-link">
+                        <span class="nav-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 20h9"></path>
+                                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                            </svg>
+                        </span>
+                        Title Generator
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ url_for('profile') }}" class="nav-link">
+                        <span class="nav-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </span>
+                        Profile
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <h1 class="header-title">Welcome back, {{ user.name or 'Creator' }}!</h1>
+                <div class="user-menu">
+                    <div class="user-info">
+                        <div class="user-name">{{ user.name or 'Guest User' }}</div>
+                        <div class="user-tier">{{ user.subscription_tier|upper }} TIER</div>
+                    </div>
+                    <div class="user-avatar">
+                        {{ (user.name or 'G')[0]|upper }}
+                    </div>
+                </div>
+            </header>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon purple">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                            </svg>
+                        </div>
+                        <span class="stat-trend up">+12%</span>
+                    </div>
+                    <div class="stat-value">{{ stats.total_analyses or 0 }}</div>
+                    <div class="stat-label">Total Analyses</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon cyan">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                            </svg>
+                        </div>
+                        <span class="stat-trend up">+8%</span>
+                    </div>
+                    <div class="stat-value">{{ stats.total_api_calls or 0 }}</div>
+                    <div class="stat-label">API Calls Used</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon pink">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                            </svg>
+                        </div>
+                        <span class="stat-trend up">+15%</span>
+                    </div>
+                    <div class="stat-value">{{ (stats.viral_scores|sum / stats.viral_scores|length)|round(1) if stats.viral_scores else 0 }}</div>
+                    <div class="stat-label">Avg Viral Score</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon green">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                        </div>
+                        <span class="stat-trend down">-3%</span>
+                    </div>
+                    <div class="stat-value">2.4s</div>
+                    <div class="stat-label">Avg Response Time</div>
+                </div>
+            </div>
+
+            <!-- Analysis Tools -->
+            <div class="grid-2">
+                <!-- Channel Analysis -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Channel Analysis</h2>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-header">
+                            <div class="tool-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                                </svg>
+                            </div>
+                            <div class="tool-title">Analyze Channel</div>
+                        </div>
+                        <div class="tool-desc">Get detailed insights about any YouTube channel</div>
+
+                        <form id="channelForm">
+                            <div class="form-group">
+                                <label class="form-label">Channel ID or URL</label>
+                                <input type="text" class="form-input" id="channelInput" placeholder="UC... or channel URL" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                </svg>
+                                Analyze Channel
+                            </button>
+                        </form>
+
+                        <div class="loading" id="channelLoading">
+                            <div class="spinner"></div>
+                            <div>Analyzing channel...</div>
+                        </div>
+
+                        <div class="result-card" id="channelResult" style="display: none;">
+                            <div class="viral-score">
+                                <div class="viral-score-value" id="channelViralScore">0</div>
+                                <div class="viral-score-label">Viral Score</div>
+                            </div>
+                            <div id="channelInsights"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video Analysis -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Video Analysis</h2>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-header">
+                            <div class="tool-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                                    <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                                </svg>
+                            </div>
+                            <div class="tool-title">Analyze Video</div>
+                        </div>
+                        <div class="tool-desc">Predict viral potential of any video</div>
+
+                        <form id="videoForm">
+                            <div class="form-group">
+                                <label class="form-label">Video ID or URL</label>
+                                <input type="text" class="form-input" id="videoInput" placeholder="dQw4w9WgXcQ or video URL" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                </svg>
+                                Analyze Video
+                            </button>
+                        </form>
+
+                        <div class="loading" id="videoLoading">
+                            <div class="spinner"></div>
+                            <div>Analyzing video...</div>
+                        </div>
+
+                        <div class="result-card" id="videoResult" style="display: none;">
+                            <div class="viral-score">
+                                <div class="viral-score-value" id="videoViralScore">0</div>
+                                <div class="viral-score-label">Viral Potential</div>
+                            </div>
+                            <div id="videoInsights"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trending Topics -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Trending Topics</h2>
+                    <button class="btn btn-secondary" onclick="refreshTrending()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="23 4 23 10 17 10"></polyline>
+                            <polyline points="1 20 1 14 7 14"></polyline>
+                            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                        </svg>
+                        Refresh
+                    </button>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                                <polyline points="17 6 23 6 23 12"></polyline>
+                            </svg>
+                        </div>
+                        <div class="tool-title">AI Trend Predictions</div>
+                    </div>
+                    <div class="tool-desc">Discover trending topics predicted by AI for the next 7 days</div>
+
+                    <form id="trendingForm">
+                        <div class="form-group">
+                            <label class="form-label">Category (optional)</label>
+                            <select class="form-input" id="trendingCategory">
+                                <option value="all">All Categories</option>
+                                <option value="technology">Technology</option>
+                                <option value="lifestyle">Lifestyle</option>
+                                <option value="entertainment">Entertainment</option>
+                                <option value="education">Education</option>
+                                <option value="business">Business</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            Get Trending Topics
+                        </button>
+                    </form>
+
+                    <div class="loading" id="trendingLoading">
+                        <div class="spinner"></div>
+                        <div>Fetching trends...</div>
+                    </div>
+
+                    <div id="trendingResults" style="display: none; margin-top: 1rem;"></div>
+                </div>
+            </div>
+
+            <!-- Title Generator -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">SEO Title Generator</h2>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 20h9"></path>
+                                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                            </svg>
+                        </div>
+                        <div class="tool-title">Generate Viral Titles</div>
+                    </div>
+                    <div class="tool-desc">AI-powered SEO-optimized title generator</div>
+
+                    <form id="titleForm">
+                        <div class="form-group">
+                            <label class="form-label">Topic / Keyword</label>
+                            <input type="text" class="form-input" id="titleTopic" placeholder="Enter your video topic" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Niche (optional)</label>
+                            <input type="text" class="form-input" id="titleNiche" placeholder="e.g., technology, gaming, lifestyle">
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 20h9"></path>
+                                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                            </svg>
+                            Generate Titles
+                        </button>
+                    </form>
+
+                    <div class="loading" id="titleLoading">
+                        <div class="spinner"></div>
+                        <div>Generating titles...</div>
+                    </div>
+
+                    <div id="titleResults" style="display: none; margin-top: 1rem;"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+    <script>
+        // Form handlers
+        document.getElementById('channelForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const input = document.getElementById('channelInput').value;
+            const loading = document.getElementById('channelLoading');
+            const result = document.getElementById('channelResult');
+
+            loading.classList.add('show');
+            result.style.display = 'none';
+
+            try {
+                const response = await fetch('/api/analyze-channel', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ channel_id: input, channel_url: input })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    document.getElementById('channelViralScore').textContent = data.viral_score || 0;
+                    document.getElementById('channelInsights').innerHTML = formatInsights(data.insights);
+                    result.style.display = 'block';
+                } else {
+                    alert('Error: ' + (data.error || 'Analysis failed'));
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            } finally {
+                loading.classList.remove('show');
+            }
+        });
+
+        document.getElementById('videoForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const input = document.getElementById('videoInput').value;
+            const loading = document.getElementById('videoLoading');
+            const result = document.getElementById('videoResult');
+
+            loading.classList.add('show');
+            result.style.display = 'none';
+
+            try {
+                const response = await fetch('/api/analyze-video', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ video_id: input, video_url: input })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    document.getElementById('videoViralScore').textContent = data.viral_score || 0;
+                    document.getElementById('videoInsights').innerHTML = formatInsights(data.insights);
+                    result.style.display = 'block';
+                } else {
+                    alert('Error: ' + (data.error || 'Analysis failed'));
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            } finally {
+                loading.classList.remove('show');
+            }
+        });
+
+        document.getElementById('trendingForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const category = document.getElementById('trendingCategory').value;
+            const loading = document.getElementById('trendingLoading');
+            const results = document.getElementById('trendingResults');
+
+            loading.classList.add('show');
+            results.style.display = 'none';
+
+            try {
+                const response = await fetch(`/api/trending-topics?category=${category}`);
+                const data = await response.json();
+
+                if (data.success) {
+                    results.innerHTML = formatTrending(data.trending);
+                    results.style.display = 'block';
+                } else {
+                    alert('Error: ' + (data.error || 'Failed to fetch trends'));
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            } finally {
+                loading.classList.remove('show');
+            }
+        });
+
+        document.getElementById('titleForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const topic = document.getElementById('titleTopic').value;
+            const niche = document.getElementById('titleNiche').value;
+            const loading = document.getElementById('titleLoading');
+            const results = document.getElementById('titleResults');
+
+            loading.classList.add('show');
+            results.style.display = 'none';
+
+            try {
+                const response = await fetch('/api/generate-title', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ topic, niche })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    results.innerHTML = formatTitles(data.titles);
+                    results.style.display = 'block';
+                } else {
+                    alert('Error: ' + (data.error || 'Failed to generate titles'));
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            } finally {
+                loading.classList.remove('show');
+            }
+        });
+
+        function formatInsights(insights) {
+            if (!insights) return '<p>No insights available</p>';
+
+            let html = '<div style="margin-top: 1rem;">';
+            if (insights.summary) html += `<p><strong>Summary:</strong> ${insights.summary}</p>`;
+            if (insights.recommendations && insights.recommendations.length) {
+                html += '<p><strong>Recommendations:</strong></p><ul>';
+                insights.recommendations.forEach(r => {
+                    html += `<li>${typeof r === 'string' ? r : r.title || JSON.stringify(r)}</li>`;
+                });
+                html += '</ul>';
+            }
+            html += '</div>';
+            return html;
+        }
+
+        function formatTrending(trending) {
+            if (!trending) return '<p>No trending topics available</p>';
+
+            let html = '<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">';
+            const topics = trending.trending_topics || [];
+            topics.forEach(topic => {
+                html += `<div style="background: rgba(108, 92, 231, 0.1); padding: 1rem; border-radius: 12px; text-align: center;">
+                    <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">🔥</div>
+                    <div style="font-weight: 600;">${topic}</div>
+                </div>`;
+            });
+            html += '</div>';
+            return html;
+        }
+
+        function formatTitles(titles) {
+            if (!titles || !titles.length) return '<p>No titles generated</p>';
+
+            let html = '<div style="margin-top: 1rem;">';
+            titles.forEach((title, index) => {
+                html += `<div style="background: rgba(0, 206, 201, 0.1); padding: 1rem; border-radius: 12px; margin-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center;">
+                    <div style="flex: 1;">
+                        <span style="color: var(--secondary); font-size: 0.8rem; margin-right: 0.5rem;">#${index + 1}</span>
+                        ${title}
+                    </div>
+                    <button onclick="copyToClipboard('${title.replace(/'/g, "\\'")}')" style="background: transparent; border: none; color: var(--secondary); cursor: pointer; padding: 0.5rem;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                    </button>
+                </div>`;
+            });
+            html += '</div>';
+            return html;
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Title copied to clipboard!');
+            });
+        }
+
+        function refreshTrending() {
+            document.getElementById('trendingForm').dispatchEvent(new Event('submit'));
+        }
+    </script>
+</body>
+</html>
